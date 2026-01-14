@@ -1,0 +1,148 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #050505;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    pointer-events: none; 
+}
+
+h1 {
+    font-size: 8rem;
+    letter-spacing: 20px;
+    margin: 0;
+    font-weight: 900;
+}
+
+button {
+    pointer-events: all;
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 15px 40px;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+.spacer {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 10px;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+.modal-content {
+    position: relative; 
+    background: var(--bg-light);
+    color: #000;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 20px;
+    padding: 40px;
+    transform: scale(0.8);
+    transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;       
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 28px;
+    color: #000;
+}
+.modal-content video {
+    z-index: 1;
+    position: relative;
+}
+
+
+#page3Carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px;
+    width: 90%;
+    justify-content: flex-start;
+    scroll-behavior: smooth;
+}
+
+#page3Carousel::-webkit-scrollbar {
+    height: 10px;
+}
+
+#page3Carousel::-webkit-scrollbar-thumb {
+    background: var(--accent-blue);
+    border-radius: 5px;
+}
+
+#page3Carousel::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);
+}
+
+#page3Carousel .news-card {
+    flex: 0 0 300px;
+    height: 200px;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+#page3Carousel .card-media {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.8);
+    transition: 0.3s ease;
+}
+
+#page3Carousel .news-card:hover .card-media {
+    filter: brightness(1);
+    transform: scale(1.05);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+ /* --- end of the code --- */

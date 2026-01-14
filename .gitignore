@@ -1,0 +1,13 @@
+# Gradle build and template files
+.gradle/
+*.template
+*.properties
+
+# IntelliJ or VSCode files
+.idea/
+*.iml
+.vscode/
+
+# Kotlin / Java compiled files
+*.class
+/build/

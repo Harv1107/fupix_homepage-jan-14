@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fupix Solutions | Premium Gaming IT</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-dark: #07080a;
+    --accent-blue: #1f4068;
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.15);
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+    font-family:'Inter',sans-serif;
+    background:var(--bg-dark);
+    color:#fff;
+    overflow-x:hidden;
+}
+a { text-decoration:none; color:inherit; cursor:pointer; }
+
+.bg-animation {
+    position:fixed; inset:0; z-index:-1;
+    filter:blur(100px);
+}
+.blob {
+    position:absolute; border-radius:50%; opacity:0.6;
+    animation:float 20s infinite alternate ease-in-out;
+}
+#blob1{width:500px;height:500px;background:#1f4068;top:-10%;left:-5%;}
+#blob2{width:600px;height:600px;background:#162447;bottom:-10%;right:-5%;}
+#blob3{width:400px;height:400px;background:#301b3f;top:40%;left:30%;}
+@keyframes float {
+    from{transform:translate(0,0);}
+    to{transform:translate(150px,100px);}
+}
+
+header{
+    position:sticky; top:0; z-index:100;
+    padding:20px 50px;
+    display:flex; justify-content:space-between; align-items:center;
+    background:rgba(0,0,0,.4); backdrop-filter:blur(10px);
+}
+.logo{font-weight:700;font-size:1.3rem;}
+.nav-links a{margin-left:25px;color:#ccc;}
+.nav-links a:hover{color:#fff;}
+
+.hero{
+    height:100vh;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+}
+.hero h1{font-size:3.5rem;margin-bottom:15px;opacity:0;transform:translateY(40px);}
+.hero p{color:#aaa;font-size:1.3rem;margin-bottom:30px;opacity:0;transform:translateY(40px);}
+.btn{
+    padding:14px 36px;border-radius:50px;
+    background:#fff;color:#000;font-weight:700;
+    opacity:0;transform:translateY(40px);
+}
+.hero.show h1,.hero.show p,.hero.show .btn{
+    animation:fadeUp .8s forwards;
+}
+.hero.show p{animation-delay:.2s;}
+.hero.show .btn{animation-delay:.4s;}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+/* HERO BACKGROUND */
+.hero {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    /* Option 1: Gradient background */
+    background: linear-gradient(135deg, #1f4068, #162447);
+
+    /* Option 2: Image background (uncomment to use) */
+     background:  url('https://images.unsplash.com/photo-1542281286-9e0a16bb7366?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat; 
+
+}
+
+
+
+.services{
+    padding:120px 50px;
+    max-width:1200px;
+    margin:auto;
+}
+.services h2{font-size:2.5rem;margin-bottom:60px;}
+.service-cards{display:flex;flex-direction:column;gap:40px;}
+
+
+.card{
+    display:flex;
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    overflow:hidden;
+    cursor:pointer;
+    opacity:0;
+    transform:translateY(140px) scale(.95);
+}
+.card-info{flex:1;padding:50px;}
+.card-info h3{margin-bottom:15px;}
+.card-info p{color:#ccc;line-height:1.6;}
+.card-btn{
+    display:inline-block;margin-top:20px;
+    padding:8px 22px;border-radius:20px;
+    border:1px solid #777;
+}
+.card-image{
+    width:400px;height:250px;
+}
+.card-image img{
+    width:100%;height:100%;object-fit:cover;
+}
+
+.next-page{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 40px;
+}
+.next-inner{
+    max-width:900px;
+    opacity:0;
+    transform:translateY(80px);
+}
+.next-page.show .next-inner{
+    animation:fadeUp 1s forwards;
+}
+.next-page h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+.next-page p{
+    color:#bbb;
+    font-size:1.2rem;
+    margin-bottom:40px;
+}
+.next-buttons a{
+    margin:0 10px;
+    padding:14px 36px;
+    border-radius:50px;
+    border:1px solid #fff;
+    font-weight:700;
+}
+.next-buttons a.primary{
+    background:#fff;color:#000;
+}
+
+
+.modal{
+    position:fixed; inset:0;
+    display:none;
+    align-items:center; justify-content:center;
+    background:rgba(0,0,0,.7);
+    z-index:1000;
+}
+.modal.active{display:flex;}
+.modal-content{
+    background:#0f1016;
+    border-radius:20px;
+    padding:40px;
+    max-width:800px;
+    width:90%;
+}
+.close{float:right;font-size:22px;cursor:pointer;}
+
+footer{text-align:center;padding:20px;color:#666;border-top:1px solid var(--glass-border);}
+
+@media(max-width:768px){
+    .card{flex-direction:column;}
+    .card-image{width:100%;height:200px;}
+    .hero h1{font-size:2.2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-animation">
+    <div class="blob" id="blob1"></div>
+    <div class="blob" id="blob2"></div>
+    <div class="blob" id="blob3"></div>
+</div>
+
+<header>
+    <div class="logo">Fupix Solutions</div>
+    <nav class="nav-links">
+        <a onclick="openModal('Aboutfpx')">About</a>
+        <a onclick="openModal('games')">Games</a>
+        <a onclick="openModal('howToPlay')">Guide</a>
+        <a onclick="openModal('certificate')">Certificates</a>
+    </nav>
+</header>
+
+
+<section class="hero" id="hero">
+    <h1>Fupix Solutions Corporation</h1>
+    <p>Smart digital solutions designed to help your business grow.</p>
+    <div class="btn" onclick="openModal('Aboutfpx')">Learn More</div>
+</section>
+
+<section class="services">
+    <h2>Our Core Services</h2>
+    <div class="service-cards">
+
+        <div class="card" onclick="openModal('games')">
+            <div class="card-info">
+                <h3>🎮 Gaming Solutions</h3>
+                <p>Interactive and engaging online gaming systems.</p>
+                <div class="card-btn">VIEW DEMO →</div>
+            </div>
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900">
+            </div>
+        </div>
+
+        <div class="card" onclick="openModal('betting')">
+            <div class="card-info">
+                <h3>📊 Advanced Betting Systems</h3>
+                <p>Secure, structured wagering platforms.</p>
+                <div class="card-btn">LEARN MORE →</div>
+            </div>
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900">
+            </div>
+        </div>
+
+         <div class="card" onclick="openModal('betting')">
+            <div class="card-info">
+                <h3>📊 Advanced Betting Systems</h3>
+                <p>Secure, structured wagering platforms.</p>
+                <div class="card-btn">LEARN MORE →</div>
+            </div>
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900">
+            </div>
+        </div>
+
+         <div class="card" onclick="openModal('betting')">
+            <div class="card-info">
+                <h3>📊 Advanced Betting Systems</h3>
+                <p>Secure, structured wagering platforms.</p>
+                <div class="card-btn">LEARN MORE →</div>
+            </div>
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="next-page" id="nextPage">
+    <div class="next-inner">
+        <h2>Built for Scale. Designed for Trust.</h2>
+        <p>
+            Fupix delivers enterprise-grade systems with security,
+            performance, and reliability at its core.
+        </p>
+        <div class="next-buttons">
+            <a class="primary" onclick="openModal('Aboutfpx')">About Us</a>
+            <a onclick="openModal('certificate')">View Certificates</a>
+        </div>
+    </div>
+</section>
+
+<footer>© 2026 Fupix Solutions Corporation. All rights reserved.</footer>
+
+
+<div class="modal" id="games">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">✕</span>
+        <video controls style="width:100%">
+            <source src="../images/videos/Amsterdam_engilsh.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<div class="modal" id="Aboutfpx">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">✕</span>
+        <h2>About FUPIX</h2>
+        <p>FUPIX SOLUTIONS CORPORATION (Est. 2024)</p>
+    </div>
+</div>
+
+<div class="modal" id="howToPlay"><div class="modal-content"><span class="close" onclick="closeModal()">✕</span><p>Guide content</p></div></div>
+<div class="modal" id="certificate"><div class="modal-content"><span class="close" onclick="closeModal()">✕</span><p>Certificates</p></div></div>
+<div class="modal" id="betting"><div class="modal-content"><span class="close" onclick="closeModal()">✕</span><p>Betting systems</p></div></div>
+
+<script>
+    
+window.addEventListener('load',()=>{
+    hero.classList.add('show');
+    gravityScroll();
+});
+
+function openModal(id){
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow='hidden';
+}
+function closeModal(){
+    document.querySelectorAll('.modal').forEach(m=>m.classList.remove('active'));
+    document.body.style.overflow='';
+}
+
+const cards=document.querySelectorAll('.card');
+const next=document.getElementById('nextPage');
+
+function gravityScroll(){
+    const h=window.innerHeight;
+    cards.forEach(c=>{
+        const r=c.getBoundingClientRect();
+        const p=Math.min(Math.max((h*.9-r.top)/(h*.6),0),1);
+        c.style.transform=`translateY(${140-p*140}px) scale(${.95+p*.05})`;
+        c.style.opacity=p;
+    });
+
+    if(next.getBoundingClientRect().top < h*0.7){
+        next.classList.add('show');
+    }
+}
+window.addEventListener('scroll',gravityScroll);
+</script>
+
+</body>
+</html>

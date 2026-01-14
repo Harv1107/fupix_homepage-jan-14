@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fupix Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Oswald:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --metro-yellow: #f3bc18;
+            --bg-dark: #0a0a0a;
+            --card-bg: rgba(20, 20, 20, 0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-dark); color: #fff; font-family: 'Oswald', sans-serif; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed; width: 100%; display: flex; justify-content: space-between;
+            padding: 20px 50px; z-index: 1000; background: rgba(0,0,0,0.7); backdrop-filter: blur(10px);
+        }
+        .logo { font-family: 'Cinzel', serif; letter-spacing: 3px; }
+        .logo span { color: var(--metro-yellow); }
+
+        /* --- HERO SECTIONS --- */
+        .hero {
+            position: relative; height: 100vh; width: 100%; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .video-bg {
+            position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%;
+            transform: translate(-50%, -50%); z-index: -1; filter: brightness(0.5);
+            transition: transform 0.1s ease-out; /* For parallax zoom */
+        }
+
+        .content-box {
+            max-width: 600px; padding: 40px;
+            opacity: 0; transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+
+        /* This triggers the animation when class is added */
+        .content-box.active { opacity: 1; transform: translateY(0); }
+
+        h1 { font-family: 'Cinzel', serif; font-size: 4rem; line-height: 1; margin-bottom: 15px; }
+        .yellow-divider { border: none; height: 4px; background: var(--metro-yellow); width: 80px; margin-bottom: 20px; }
+
+        /* --- CARDS SECTION --- */
+        .cards-section { padding: 100px 10%; background: #0e0e0e; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+
+        .card {
+            background: var(--card-bg); border: 1px solid #222; padding: 20px;
+            opacity: 0; transform: scale(0.9); transition: all 0.6s ease-out;
+        }
+
+        /* Animation for cards when scrolling UP or DOWN */
+        .card.active { opacity: 1; transform: scale(1); }
+
+        .card-img { height: 200px; background: #333; margin-bottom: 20px; background-size: cover; filter: grayscale(1); transition: 0.5s; }
+        .card:hover .card-img { filter: grayscale(0); }
+
+        .spacer { height: 50vh; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Fupix <span>Solutions</span></div>
+        <div class="nav-links">GAMES • BETTING • GAMEPLAY</div>
+    </nav>
+
+    <section class="hero">
+        <video autoplay muted loop playsinline class="video-bg" id="heroVideo">
+            <source src="../images/videos/horsyyy.mp4" type="video/mp4">
+        </video>
+        <div class="content-box active">
+            <h1>Fupix<br>Solutions</h1>
+            <hr class="yellow-divider">
+            <p>Scroll down to see the world. Scroll up to hide it.</p>
+        </div>
+    </section>
+
+    <section class="cards-section">
+        <div class="card-grid">
+            <div class="card reveal" style="transition-delay: 0.1s;">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1505832018823-50331d70d237?auto=format&fit=crop&w=500');"></div>
+                <h3>THE VOLGA</h3>
+                <p>Flooded plains and icy waters.</p>
+            </div>
+            <div class="card reveal" style="transition-delay: 0.2s;">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=500');"></div>
+                <h3>THE YAMANTAU</h3>
+                <p>A bunker built for the end.</p>
+            </div>
+            <div class="card reveal" style="transition-delay: 0.3s;">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1536431311719-398b6704d4cc?auto=format&fit=crop&w=500');"></div>
+                <h3>THE CASPIAN</h3>
+                <p>Sand, rust, and oil.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="hero" style="background: #f5ebeb;">
+        <div class="content-box reveal">
+            <h1>SQUAD<br>LEADERS</h1>
+            <hr class="yellow-divider">
+            <p>They follow you into the dark.</p>
+        </div>
+    </section>
+
+    <div class="spacer"></div>
+
+    <script>
+        const reveals = document.querySelectorAll('.reveal, .content-box');
+        const heroVideo = document.getElementById('heroVideo');
+
+        function handleScroll() {
+            // 1. Parallax effect for video background
+            let offset = window.pageYOffset;
+            heroVideo.style.transform = `translate(-50%, -50%) scale(${1 + offset * 0.0005})`;
+
+            // 2. Multi-Directional Reveal Logic
+            const triggerBottom = window.innerHeight * 0.85;
+            const triggerTop = window.innerHeight * 0.15;
+
+            reveals.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                const elementBottom = el.getBoundingClientRect().bottom;
+
+                // If element is inside the visible window area
+                if (elementTop < triggerBottom && elementBottom > triggerTop) {
+                    el.classList.add('active');
+                } else {
+                    // This REMOVES the class when you scroll past or up away from it
+                    el.classList.remove('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScroll);
+        // Run once on load to show elements already in view
+        window.addEventListener('load', handleScroll);
+    </script>
+</body>
+</html> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
